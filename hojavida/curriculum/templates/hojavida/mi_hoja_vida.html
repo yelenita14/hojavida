@@ -1,0 +1,98 @@
+{% extends "hojavida/base.html" %}
+
+{% block content %}
+<div class="cv-container">
+
+    <div class="content">
+        <h2><i class="fas fa-user"></i> Datos Personales</h2>
+        <div style="display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h1 style="color: var(--color-principal);">{{ perfil.nombres }} {{ perfil.apellidos }}</h1>
+                <p style="margin: 1rem 0; font-size: 1.1rem; color: var(--texto-gris-claro);">{{ perfil.descripcionperfil }}</p>
+                <p><strong>Nacionalidad:</strong> {{ perfil.nacionalidad }}</p>
+                <p><strong>Ubicación:</strong> {{ perfil.lugarnacimiento }}</p>
+            </div>
+            <div style="background: var(--fondo-input); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(79,209,197,0.2);">
+                <p><i class="fas fa-envelope"></i> {{ perfil.sitioweb }}</p>
+                <p><i class="fas fa-phone"></i> {{ perfil.telefonoconvencional }}</p>
+                <p><i class="fas fa-id-card"></i> {{ perfil.numerocedula }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
+        {% for exp in experiencias %}
+        <div class="item">
+            <h3>{{ exp.cargodesempenado }}</h3>
+            <p style="color: var(--color-principal);">{{ exp.nombrempresa }} | {{ exp.fechainiciogestion }} - {{ exp.fechafingestion|default:"Actualidad" }}</p>
+            <p style="margin-top: 10px;">{{ exp.descripcionfunciones }}</p>
+        </div>
+        {% empty %}<p>Sin registros.</p>{% endfor %}
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-award"></i> Reconocimientos</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            {% for rec in reconocimientos %}
+            <div class="item">
+                <h3>{{ rec.tiporeconocimiento }}</h3>
+                <p>Fecha: {{ rec.fechareconocimiento }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-graduation-cap"></i> Cursos y Capacitaciones</h2>
+        {% for curso in cursos %}
+        <div class="item">
+            <h3>{{ curso.nombrecurso }}</h3>
+            <p>{{ curso.entidadpatrocinadora }} ({{ curso.totalhoras }} Horas)</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-book"></i> Productos Académicos</h2>
+        {% for prod in productos_academicos %}
+        <div class="item">
+            <h3>{{ prod.nombrerecurso }}</h3>
+            <p><strong>Tipo:</strong> {{ prod.clasificador }}</p>
+            <p>{{ prod.descripcion }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-laptop-code"></i> Productos Laborales</h2>
+        {% for lab in productos_laborales %}
+        <div class="item">
+            <h3>{{ lab.nombreproducto }}</h3>
+            <p>Año: {{ lab.fechaproducto|date:"Y" }}</p>
+            <p>{{ lab.descripcion }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="content">
+        <h2><i class="fas fa-shopping-cart"></i> Venta Garage</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+            {% for venta in ventas %}
+            <div class="item" style="text-align: center;">
+                {% if venta.fotoproducto %}<img src="{{ venta.fotoproducto.url }}" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px;">{% endif %}
+                <h3>{{ venta.nombreproducto }}</h3>
+                <p style="font-size: 1.3rem; color: var(--color-principal); font-weight: 700;">${{ venta.valordelbien }}</p>
+                <p>Estado: {{ venta.estadoproducto }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 3rem 0;">
+        <a href="{% url 'CV_automatizada:descargar_pdf' %}" class="btn-primary" style="padding: 1.2rem 3rem;">
+            <i class="fas fa-file-download"></i> DESCARGAR CV COMPLETO (PDF)
+        </a>
+    </div>
+</div>
+{% endblock %}

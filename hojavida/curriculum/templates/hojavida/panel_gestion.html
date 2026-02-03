@@ -1,0 +1,59 @@
+{% extends "hojavida/base.html" %}
+
+{% block content %}
+<div class="cv-container">
+    <div class="admin-welcome">
+        <h1>Panel de Gestión: <span class="username">{{ user.username }}</span></h1>
+        <p>Administra las 7 secciones de tu perfil profesional.</p>
+    </div>
+
+    <div class="admin-section">
+        <div class="section-header-admin">
+            <h2><i class="fas fa-id-card"></i> Datos Personales</h2>
+        </div>
+        <div class="admin-card">
+            {% if perfil %}
+            <div class="item-row">
+                <div class="item-info">
+                    <h4>{{ perfil.nombres }} {{ perfil.apellidos }}</h4>
+                    <p>{{ perfil.sitioweb }}</p>
+                </div>
+                <a href="{% url 'CV_automatizada:editar_datos_personales' %}" class="btn-item-edit">Editar</a>
+            </div>
+            {% else %}
+            <a href="{% url 'CV_automatizada:agregar_datos_personales' %}" class="btn-primary">Configurar Perfil</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <div class="section-header-admin">
+            <h2><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
+        </div>
+        <div class="admin-card">
+            <a href="{% url 'CV_automatizada:agregar_experiencia' %}" class="btn-primary" style="margin-bottom:15px;">+ Añadir</a>
+            {% for item in experiencias %}
+            <div class="item-row">
+                <div class="item-info"><h4>{{ item.cargodesempenado }}</h4><p>{{ item.nombrempresa }}</p></div>
+                <div class="btn-group">
+                    <a href="{% url 'CV_automatizada:editar_experiencia' item.pk %}" class="btn-edit"><i class="fas fa-edit"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <div class="section-header-admin"><h2><i class="fas fa-award"></i> Reconocimientos, Cursos y Productos</h2></div>
+        <div class="admin-card">
+            <div class="btn-group">
+                <a href="{% url 'CV_automatizada:agregar_reconocimiento' %}" class="btn-edit"> + Reconocimiento</a>
+                <a href="{% url 'CV_automatizada:agregar_curso' %}" class="btn-edit"> + Curso</a>
+                <a href="{% url 'CV_automatizada:agregar_producto_academico' %}" class="btn-edit"> + P. Académico</a>
+                <a href="{% url 'CV_automatizada:agregar_producto_laboral' %}" class="btn-edit"> + P. Laboral</a>
+                <a href="{% url 'CV_automatizada:agregar_venta' %}" class="btn-primary"> + Venta Garage</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
